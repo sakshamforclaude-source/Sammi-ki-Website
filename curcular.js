@@ -3,10 +3,23 @@ canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
 var c = canvas.getContext('2d')
 var R =  window.innerHeight * 0.12;
+const gif = document.getElementById('gifplustext')
+const button = document.getElementById('constantstar')
+var counter = 0;
+button.addEventListener("click", dosomethingpeeas)
+function dosomethingpeeas(){
+    counter += 1;
+    if (counter >= 5 ){
+gif.hidden = false;
+    }
+    if (counter>= 10){
+        gif.hidden = true;
+    }
+}
 //STAR RENDERINGGGGGGGGGG LETS GOOOOOOOO
 class starboy 
 {
-    constructor(x, y, height, width) {
+    constructor(x, y, height, width,B,radions) {
 this.R =  window.innerHeight * 0.12;
         this.x = x;
         this.y = y;
@@ -14,11 +27,14 @@ this.R =  window.innerHeight * 0.12;
         this.width = width;
         this.distancefromcircle = Math.sqrt ( (((x-(window.innerWidth/2))**2)) + ((y-(window.innerHeight/2))**2))
         this.z=  this.distancefromcircle/(Math.sqrt ( ((window.innerHeight/2)**2) + ((window.innerWidth/2)**2)) )
-        if (this.distancefromcircle >= 5*this.R){
+        this.radions = radions
+        this.b = B
+        
+        if (this.distancefromcircle >= 4*this.R){
         this.re = 255
         this.gr = 255
         this.bl = 255
-        this.bright = this.z
+        this.bright = this.z 
         this.color = `rgba(${this.re},${this.gr},${this.bl},${this.bright})`;}
         
         if (this.distancefromcircle < 4 * this.R){
@@ -34,15 +50,26 @@ this.R =  window.innerHeight * 0.12;
         c.fillStyle = this.color;
         c.fill();
     }
-}
+    twinkies (){
+        this.bright = this.z * ((Math.sin (this.b*this.radions)+1)/2)
+        this.radions += 0.1;
+        if (this.distancefromcircle > 4 * this.R )
+        {
+            this.color = `rgba(${this.re},${this.gr},${this.bl},${this.bright})`;}
+        }
+    }
 var starboi = [];
-    for (var i = 1; i <= 1500; i++) {
+    for (var i = 1; i <= 5000; i++) {
 
     var x1 = Math.random() * window.innerWidth
     var y1 = Math.random() * window.innerHeight
     var h1 = Math.random() * 3;
     var w2 = Math.random() * 3;
-    starboi.push(new starboy(x1, y1, h1, w2));}
+    var rr= Math.random();
+    var b = Math.random ();
+    starboi.push(new starboy(x1, y1, h1, w2,b,rr));}
+//constanttt starr
+
 // gradeint 2 ( atmoshpere wlaa)
 var x = canvas.width / 2;  
 var y = canvas.height / 2; // PLEASEEEE JUST WORK
@@ -196,6 +223,7 @@ var bigahhcircle = new bigahhcircleinthecentre();
        bigahhcircle.draw();
        for (var i = 0; i < starboi.length; i++) {
             starboi[i].draw()
+            starboi[i].twinkies()
         }
         for (var i = 0; i < rect.length; i++) {
             rect[i].update()

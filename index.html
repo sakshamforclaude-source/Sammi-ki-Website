@@ -3,20 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gradient Test</title>
+    <title>Sammi di website</title>
+
     <style>
         body {
+            background-color: black;
             margin: 0;
-            background: black;
+            overflow: hidden;
         }
 
         canvas {
             display: block;
         }
+
+        #constantstar {
+            width: 3px;
+            height: 3px;
+            background: white;
+            position: fixed;
+            top: 15%;
+            right: 10%;
+            z-index: 10;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        #mommy { 
+            width: 12vw;
+            height: auto;
+        }
+        #gifplustext{
+            width: 12vw;
+            position: fixed;
+            top: 20%;
+            right: 10%;
+            object-fit: contain;
+            z-index: 20;
+            Text-align: center;
+            Color: white
+
+        }
     </style>
 </head>
+
 <body>
     <canvas></canvas>
+
+    <button id="constantstar" aria-label="Constant star"></button>
+<div id = 'gifplustext' hidden>
+    <img id="mommy" src="1222.gif" alt="mwaah" >
+    <p> There is only 1 constant star, and its you :) , MWAAAAAAH</p> </div>
+
     <script src="curcular.js"></script>
 </body>
 </html>
