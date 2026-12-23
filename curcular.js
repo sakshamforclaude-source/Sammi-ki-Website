@@ -6,6 +6,7 @@ var R =  window.innerHeight * 0.12;
 const gif = document.getElementById('gifplustext')
 const button = document.getElementById('constantstar')
 var counter = 0;
+var expanding = false;
 button.addEventListener("click", dosomethingpeeas)
 function dosomethingpeeas(){
     counter += 1;
@@ -59,7 +60,7 @@ this.R =  window.innerHeight * 0.12;
         }
     }
 var starboi = [];
-    for (var i = 1; i <= 6000; i++) {
+    for (var i = 1; i <= 5000; i++) {
 
     var x1 = Math.random() * window.innerWidth
     var y1 = Math.random() * window.innerHeight
@@ -135,6 +136,9 @@ this.re =((this.j)*255)+(1-this.j)*(255);
         this.x = window.innerWidth / 2 + this.oradius  * Math.cos(this.radions)
         this.y = window.innerHeight / 2 + this.oradius * Math.sin(this.radions)
         this.radions = this.radions + this.angularvelocity / 60;
+        if (expanding) {
+            this.oradius *= 1.02;
+        }
     }
 }// BC TEREKO KYA JITNE MARJI FOR LOOPS CRU MAI KUTTE
 var rect = [];
@@ -152,7 +156,7 @@ var rect = [];
 //empty spacee
 class eclipse //IDC ABOUT THE SPELLING HATE THIS ANYWAY
 {
-    constructor(x, y, height, width, radions, oradius, angularvelocity) {
+    constructor(x, y, height, width, radions, oradius) {
         this.R =  window.innerHeight * 0.12;
         this.x = x;
         this.y = y;
@@ -197,9 +201,11 @@ update() {
     this.x = this.oradius * Math.cos(this.radions);
     this.y = 0.2 * this.oradius *  Math.sin(this.radions);
     this.radions = this.radions + this.angularvelocity / 60;
+    if (expanding) {
+        this.oradius *= 1.02;
 
 }
-}
+}}
 var elipsse = [];
 for (var i = 1; i <= 1650; i++) {
     var r = Math.random() * Math.PI * 2;
@@ -209,7 +215,7 @@ for (var i = 1; i <= 1650; i++) {
     var w2 = ((Math.random())* 2) +1;
     var or = ((( Math.random())) * ((4.74* R) - (1.2*R))) + (1.2 * R);
     var a1 = 2.4 * Math.pow(40 / or, 1.5);
-    elipsse.push(new eclipse(x1, y1, h1, w2, r, or, a1));
+    elipsse.push(new eclipse(x1, y1, h1, w2, r, or));
     //2
     
 }
@@ -237,6 +243,31 @@ var bigahhcircle = new bigahhcircleinthecentre();
             elipsse[i].draw();
         }
         c.restore();
+        if (expanding) {
+    if (bigahhcircle.radius < 20 * R) {
+        bigahhcircle.radius *= 1.02;
+    }
+    bigahhcircle.draw();
+    console.log(bigahhcircle.radius);
+}
 
     }
-animate();  
+animate();
+
+const button1 = document.getElementById('Clickhere');
+
+console.log(button1);
+
+if (button1 !== null) {
+    button1.addEventListener("click", BOOOM);
+}
+
+function BOOOM() {
+    expanding = true;
+    
+    button1.style.display = "none";
+    document.getElementById("websitetitle").style.display = "none";
+    button.style.display = "none";
+    gif.style.display = "none";
+    
+}

@@ -58,6 +58,31 @@
             z-index: 10;
             width: 100%;
         }
+
+         #Clickhere {
+            color:#d946ef ;
+            font-size: 1.5vw;
+            font-family: "Pixellss", sans-serif;
+             width: 20vw;
+    height: 100px;
+    background: rgb(0, 0, 0.4);
+    top: 85%;
+    position: fixed;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+  opacity : 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: 5px solid #d946ef   ;
+    border-radius: 20px;
+    transition: 0.3s ease;
+        }
+    #Clickhere:hover {
+        border: 5px dashed #d946ef;
+    }
         @font-face {
   font-family: "Pixellss";
    src: url("arcadeclassic/ARCADECLASSIC.TTF") format("truetype");
@@ -78,12 +103,17 @@
 <body>
     <canvas></canvas>
 
-    <button id="constantstar" aria-label="Constant star"></button>
+    <button id="constantstar" aria-label="Whyamiwritingthis"></button>
 <div id = 'gifplustext' hidden>
     <img id="mommy" src="1222.gif" alt="mwaah" >
     <p> There is only 1 constant star, and its you :) , MWAAAAAAH</p> </div>
 <h1 id="websitetitle">Sammi Di Website!</h1>
-    <script src="curcular.js"></script>
-
+   
+ <audio id = "bgmusiccauseicantmakecontrols" autoplay loop>
+        <source src="BLACKHOLESUNAUDIO.MP3" type="audio/mpeg">
+        Please get a better browser
+    </audio>
+        <button id="Clickhere" aria-label="blah blah blah">Decend  into  the  event  horizon</button>
+ <script src="curcular.js"></script>
 </body>
 </html>
