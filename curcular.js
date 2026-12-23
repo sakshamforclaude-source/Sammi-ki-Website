@@ -59,7 +59,7 @@ this.R =  window.innerHeight * 0.12;
         }
     }
 var starboi = [];
-    for (var i = 1; i <= 5000; i++) {
+    for (var i = 1; i <= 6000; i++) {
 
     var x1 = Math.random() * window.innerWidth
     var y1 = Math.random() * window.innerHeight
@@ -185,7 +185,7 @@ if (this.y < 0 )
                 c.fillStyle = this.color;
                 c.fillRect(this.x, this.y, this.width, this.height);
         }
-    if (this.y > 0 &&  distance >90 )
+    if (this.y > 0 &&  distance >1.39 * R )
          {
                 c.fillStyle = this.color;
                 c.fillRect(this.x, this.y, this.width, this.height);

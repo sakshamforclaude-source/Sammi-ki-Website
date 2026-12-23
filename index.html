@@ -21,7 +21,7 @@
             height: 3px;
             background: white;
             position: fixed;
-            top: 15%;
+            bottom: 15%;
             right: 10%;
             z-index: 10;
             border: none;
@@ -36,7 +36,7 @@
         #gifplustext{
             width: 12vw;
             position: fixed;
-            top: 20%;
+            bottom: 20%;
             right: 10%;
             object-fit: contain;
             z-index: 20;
@@ -44,6 +44,34 @@
             Color: white
 
         }
+        #websitetitle{
+            font-family: "Pixellss", sans-serif;
+            font-size: 5vw;
+            color:rgb(255, 255, 255);
+            position:fixed;
+            text-shadow: 2px 2px 4px #000000;
+            font-weight : 400;
+            font-style: normal;
+            top: 5%;
+            left:0%;
+            text-align: center;
+            z-index: 10;
+            width: 100%;
+        }
+        @font-face {
+  font-family: "Pixellss";
+   src: url("arcadeclassic/ARCADECLASSIC.TTF") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+    font-family: "Gurmukhi";
+    src: url("Magaz-black.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
     </style>
 </head>
 
@@ -54,7 +82,8 @@
 <div id = 'gifplustext' hidden>
     <img id="mommy" src="1222.gif" alt="mwaah" >
     <p> There is only 1 constant star, and its you :) , MWAAAAAAH</p> </div>
-
+<h1 id="websitetitle">Sammi Di Website!</h1>
     <script src="curcular.js"></script>
+
 </body>
 </html>
