@@ -1,0 +1,32 @@
+@font-face {
+    font-family: "cmd";
+    src: url("windows_command_prompt.ttf") format("truetype");
+}
+
+body {
+    background-color: black;
+    margin: 0;
+    padding: 20px;
+}
+
+#terminal {
+    color: #5dfe00;
+    font-family: "cmd", monospace;
+    font-size: 18px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    margin: 0;
+}
+#terminal::after {
+    content: "|";
+    color: #5dfe00;
+    animation: blink 1s step-end infinite;
+}
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}

@@ -247,6 +247,10 @@ var bigahhcircle = new bigahhcircleinthecentre();
     if (bigahhcircle.radius < 20 * R) {
         bigahhcircle.radius *= 1.02;
     }
+    else{
+            window.location.href = "Page2.html";
+
+    }
     bigahhcircle.draw();
     console.log(bigahhcircle.radius);
 }
@@ -269,5 +273,4 @@ function BOOOM() {
     document.getElementById("websitetitle").style.display = "none";
     button.style.display = "none";
     gif.style.display = "none";
-    
 }
